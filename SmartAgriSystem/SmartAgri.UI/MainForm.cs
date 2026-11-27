@@ -22,6 +22,10 @@ namespace SmartAgri.UI
         private TextEdit txtLocation;
         private SimpleButton btnSave;
 
+        private GeminiAiService _aiService;
+        private SimpleButton btnAiAnalyze;
+        private MemoEdit memoAiResult;
+
         public MainForm()
         {
             InitializeComponent();
@@ -31,6 +35,7 @@ namespace SmartAgri.UI
             this.Size = new Size(910, 520);
 
             SetupComponents();
+            _aiService = new GeminiAiService();
         }
 
         private void simpleButton1_Click(object? sender, EventArgs e)
@@ -199,6 +204,46 @@ namespace SmartAgri.UI
             }
         }
 
+        private async void btnAiAnalyze_Click(object? sender, EventArgs e)
+        {
+            try
+            {
+                var selectedGreenhouse = gridView1.GetFocusedRow() as Greenhouse;
+
+                if (selectedGreenhouse == null)
+                {
+                    XtraMessageBox.Show(
+                        "Lütfen analiz etmek istediğiniz serayı tablodan seçin!",
+                        "Uyarı",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                        );
+                    return;
+                }
+
+                // Kullanıcıya işlemin sürdüğü gösterilir
+                btnAiAnalyze.Enabled = false;
+                memoAiResult.Text = $"'{selectedGreenhouse.Name}' verileri Gemini AI tarafından analiz ediliyor, lütfen bekleyin...";
+
+                string advice = await _aiService.GetGreenhouseAdviceAsync(selectedGreenhouse);
+                memoAiResult.Text = advice;
+            }
+            catch (Exception ex)
+            {
+                memoAiResult.Text = "Analiz başarısız oldu.";
+                XtraMessageBox.Show(
+                    "Yapay zeka analizi sırasında hata oluştu:\n" + ex.Message,
+                    "AI Hatası",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                    );
+            }
+            finally
+            {
+                btnAiAnalyze.Enabled = true;
+            }
+        }
+
         private void SetupComponents()
         {
             // --- 1. LİSTELEME BUTONU ---
@@ -268,6 +313,31 @@ namespace SmartAgri.UI
 
             gridControl1.Click += gridControl1_Click;
             this.Controls.Add(gridControl1);
+
+            this.Size = new Size(1120, 520);
+
+            // --- AI ANALİZ BUTONU ---
+            btnAiAnalyze = new SimpleButton();
+            btnAiAnalyze.Text = "AI ile Analiz Et";
+            btnAiAnalyze.Location = new Point(796, 11);
+            btnAiAnalyze.Size = new Size(110, 25);
+            btnAiAnalyze.Click += btnAiAnalyze_Click;
+            this.Controls.Add(btnAiAnalyze);
+
+            // --- SAĞ TARAF: AI DANIŞMAN PANELİ ---
+            var lblAiTitle = new Label();
+            lblAiTitle.Text = "Akıllı Sera Asistanı (Gemini AI Önerileri):";
+            lblAiTitle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            lblAiTitle.Location = new Point(900, 32);
+            lblAiTitle.AutoSize = true;
+            this.Controls.Add(lblAiTitle);
+
+            memoAiResult = new MemoEdit();
+            memoAiResult.Location = new Point(900, 55);
+            memoAiResult.Size = new Size(290, 410);
+            memoAiResult.Properties.ReadOnly = true;
+            memoAiResult.Text = "Tablodan bir sera seçip 'AI ile Analiz Et' butonuna tıklayın...";
+            this.Controls.Add(memoAiResult);
         }
     }
 }
