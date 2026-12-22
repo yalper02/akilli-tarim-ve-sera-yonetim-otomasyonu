@@ -10,7 +10,8 @@ namespace SmartAgri.UI
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+            DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("The Bezier");
+            Application.Run(new DashBoardRibbonForm());
         }
     }
 }
