@@ -33,7 +33,7 @@ namespace SmartAgri.UI
             _greenhouseManager = new GreenhouseManager();
             _aiService = new GeminiAiService();
 
-            Text = "Akıllı Tarım Yönetim Sistemi - Dashboard";
+            Text = "Akıllı Tarım ve Sera Yönetim Otomasyonu - Dashboard";
             WindowState = FormWindowState.Maximized;
             StartPosition = FormStartPosition.CenterScreen;
 

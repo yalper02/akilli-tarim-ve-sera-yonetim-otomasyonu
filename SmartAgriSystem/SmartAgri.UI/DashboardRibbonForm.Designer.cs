@@ -151,7 +151,7 @@
             Name = "DashBoardRibbonForm";
             Ribbon = ribbon;
             StatusBar = ribbonStatusBar;
-            Text = "DashboardRibbonForm";
+            Text = "Akıllı Tarım ve Sera Yönetim Otomasyonu - Dashboard";
             ((System.ComponentModel.ISupportInitialize)ribbon).EndInit();
             ResumeLayout(false);
             PerformLayout();

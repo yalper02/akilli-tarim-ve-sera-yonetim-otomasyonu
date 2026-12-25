@@ -3,7 +3,7 @@
 ; Non-commercial use only.
 
 #define MyAppName "SmartAgriSystem"
-#define MyAppVersion "1.0"
+#define MyAppVersion "1.1"
 #define MyAppPublisher "Fırat Üniversitesi - YMH219"
 #define MyAppURL "https://github.com/yalper02/akilli-tarim-ve-sera-yonetim-otomasyonu"
 #define MyAppExeName "SmartAgri.UI.exe"
@@ -34,9 +34,12 @@ DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only).
 ;PrivilegesRequired=lowest
 OutputDir=Output
-OutputBaseFilename=SmartAgriSystem_Setup
+OutputBaseFilename=SmartAgriSystem_Setup_1.1
 SolidCompression=yes
 WizardStyle=modern dynamic
+UsePreviousAppDir=no
+DisableWelcomePage=no
+PrivilegesRequired=lowest
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -46,9 +49,7 @@ Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "C:\Users\Alper\source\repos\Proje\SmartAgriSystem\SmartAgri.UI\bin\Release\net8.0-windows\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\Users\Alper\source\repos\Proje\SmartAgriSystem\SmartAgri.UI\bin\Release\net8.0-windows\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; NOTE: Don't use "Flags: ignoreversion" on any shared system files.
+Source: "C:\Users\Alper\source\repos\Proje\SmartAgriSystem\SmartAgri.UI\bin\Release\net8.0-windows\*"; DestDir: "{app}"; Excludes: "*.db"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
